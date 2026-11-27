@@ -95,6 +95,10 @@
     .card.open .curtain.left,.card.open .curtain.right{animation-fill-mode:both}
     /* Keep the envelope container transparent so its opening reveals the curtains. */
     .cover{background:transparent!important}.card.open .cover{opacity:1;visibility:hidden;transition:visibility 0s 1.5s}.card.open .cover::before,.card.open .cover::after{transition:transform 1.5s cubic-bezier(.65,0,.2,1)}
+    /* Keep the gathered curtain edges anchored to the visible screen on mobile. */
+    .card{overflow:visible}.curtain{position:fixed;top:0;bottom:0;height:100vh;height:100dvh;z-index:25}.page{overflow:clip}
+    @media(max-width:700px){.stage{padding:0;min-height:100vh;min-height:100dvh}.card{width:100%;min-height:100vh;min-height:100dvh}.invite{min-height:100vh;min-height:100dvh;padding:105px clamp(24px,8vw,48px) calc(45px + env(safe-area-inset-bottom))}.invite h2{font-size:clamp(2rem,9vw,2.8rem);overflow-wrap:anywhere}.invite p{max-width:100%;overflow-wrap:break-word}.detail{width:100%;max-width:100%;padding:16px 8px}.detail .date{font-size:clamp(1rem,4vw,1.2rem)!important}.couple-portrait{max-width:100%;height:auto}.music{bottom:max(20px,env(safe-area-inset-bottom));right:20px}}
+    @media(max-width:360px){.invite{padding-left:22px;padding-right:22px}.invite h2{font-size:1.9rem}.invite p{font-size:.95rem}}
   </style>
 </head>
 <body>
