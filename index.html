@@ -125,8 +125,6 @@
   </main>
   <script>
     const card=document.querySelector('#card'), open=document.querySelector('#open'), music=document.querySelector('#music');
-    const portrait=card.querySelector('.couple-portrait'), names=card.querySelector('.invite h2');
-    names.before(portrait);
     const song=document.querySelector('#song');
     function syncMusic(){const playing=!song.paused;music.classList.toggle('playing',playing);music.textContent=playing?'♫':'♪';music.setAttribute('aria-label',playing?'Pause music':'Play music');}
     open.addEventListener('click',()=>{card.classList.add('open');song.play().then(syncMusic).catch(syncMusic)});
