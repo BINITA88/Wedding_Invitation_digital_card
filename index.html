@@ -145,12 +145,12 @@
     first.className='invitation-screen screen-first'; second.className='invitation-screen screen-details'; second.hidden=true;
     const heart=invite.querySelector('.monogram'), eyebrow=invite.querySelector('.eyebrow'), names=invite.querySelector('h2'), portrait=invite.querySelector('.couple-portrait'), detail=invite.querySelector('.detail'), rsvp=invite.querySelector('.rsvp'), florals=invite.querySelector('.florals');
     const paragraphs=Array.from(invite.children).filter(el=>el.tagName==='P' && !el.classList.contains('eyebrow') && !el.classList.contains('rsvp'));
-    [heart,eyebrow,paragraphs[0],names,portrait].forEach(el=>first.appendChild(el));
+    [heart,names,portrait].forEach(el=>first.appendChild(el));
     const next=document.createElement('button'); next.type='button'; next.className='page-button'; next.textContent='विवरण हेर्नुहोस्'; first.appendChild(next);
     const heading=document.createElement('h2'); heading.className='screen-title'; heading.textContent='वैवाहिक कार्यक्रम';
     const family=document.createElement('p'); family.className='family-copy'; family.textContent='यशोदा खनाल — स्थाणेश्वर खनाल तथा लक्ष्मी खनालकी सुपुत्री। अमृत मरासिनी — मतिलाल मरासिनी तथा तिर्सना मरासिनीका सुपुत्र।';
     const back=document.createElement('button'); back.type='button'; back.className='page-button'; back.textContent='पहिलो पृष्ठ';
-    second.append(heading,detail,paragraphs[1],family,rsvp,florals,back); invite.append(first,second);
+    second.append(eyebrow,paragraphs[0],heading,detail,paragraphs[1],family,rsvp,florals,back); invite.append(first,second);
     next.addEventListener('click',()=>{first.hidden=true;second.hidden=false;heading.focus({preventScroll:true});window.scrollTo(0,0)});
     back.addEventListener('click',()=>{second.hidden=true;first.hidden=false;next.focus({preventScroll:true});window.scrollTo(0,0)});
     heading.tabIndex=-1;
