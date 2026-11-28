@@ -129,6 +129,7 @@
     .card .invite .screen-first img.couple-portrait{flex:0 0 auto!important;height:min(48vh,480px)!important;max-height:none!important;width:auto!important;max-width:90%!important;object-fit:contain!important}
     @media(max-width:600px){.card .invite .screen-first img.couple-portrait{height:min(42vh,400px)!important}}
     .card .screen-first h2{top:0;margin-top:12px!important}.card .screen-first .page-button{margin-top:18px}
+    .invite::before,.diyas{display:none!important}.invite{padding:clamp(14px,2vh,24px) 24px!important;justify-content:center}.ganesh-art{display:block;width:auto;height:clamp(75px,14vh,135px);max-width:55%;object-fit:contain;margin:0 auto 4px;flex:0 0 auto}.card .invite .screen-first h2{font-size:clamp(1.9rem,4.5vh,3.4rem)!important;top:0;line-height:1.05!important;margin:2px 0!important}.card .invite .screen-first img.couple-portrait{height:min(40vh,390px)!important;flex:0 0 auto!important}.card .screen-first .page-button{margin-top:8px;font-weight:600}.point-hand{display:inline-block;margin-left:8px;animation:point-tap 1.1s ease-in-out infinite}@keyframes point-tap{50%{transform:translateY(5px)}}@media(max-width:600px){.ganesh-art{height:clamp(70px,13vh,115px)}.card .invite .screen-first h2{font-size:clamp(1.8rem,7vw,2.7rem)!important}.card .invite .screen-first img.couple-portrait{height:min(39vh,350px)!important}.invite{padding:12px 18px!important}}@media(prefers-reduced-motion:reduce){.point-hand{animation:none}}
   </style>
 </head>
 <body>
@@ -162,8 +163,9 @@
     first.className='invitation-screen screen-first'; second.className='invitation-screen screen-details'; second.hidden=true;
     const heart=invite.querySelector('.monogram'), eyebrow=invite.querySelector('.eyebrow'), names=invite.querySelector('h2'), portrait=invite.querySelector('.couple-portrait'), detail=invite.querySelector('.detail'), rsvp=invite.querySelector('.rsvp'), florals=invite.querySelector('.florals');
     const paragraphs=Array.from(invite.children).filter(el=>el.tagName==='P' && !el.classList.contains('eyebrow') && !el.classList.contains('rsvp'));
-    heart.remove(); [names,portrait].forEach(el=>first.appendChild(el));
-    const next=document.createElement('button'); next.type='button'; next.className='page-button'; next.textContent='विवरण हेर्नुहोस्'; first.appendChild(next);
+    const ganesh=document.createElement('img'); ganesh.className='ganesh-art'; ganesh.src='ganesh.png'; ganesh.alt='श्री गणेश';
+    heart.remove(); [ganesh,names,portrait].forEach(el=>first.appendChild(el));
+    const next=document.createElement('button'); next.type='button'; next.className='page-button'; next.innerHTML='विवरण हेर्नुहोस् <span class="point-hand" aria-hidden="true">☝️</span>'; first.appendChild(next);
     const heading=document.createElement('h2'); heading.className='screen-title'; heading.textContent='वैवाहिक कार्यक्रम';
     const family=document.createElement('p'); family.className='family-copy'; family.textContent='यशोदा खनाल — स्थाणेश्वर खनाल तथा लक्ष्मी खनालकी सुपुत्री। अमृत मरासिनी — मतिलाल मरासिनी तथा तिर्सना मरासिनीका सुपुत्र।';
     const back=document.createElement('button'); back.type='button'; back.className='page-button'; back.textContent='पहिलो पृष्ठ';
