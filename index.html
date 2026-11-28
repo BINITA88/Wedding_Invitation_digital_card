@@ -99,6 +99,9 @@
     .card{overflow:visible}.curtain{position:fixed;top:0;bottom:0;height:100vh;height:100dvh;z-index:25}.page{overflow:clip}
     @media(max-width:700px){.stage{padding:0;min-height:100vh;min-height:100dvh}.card{width:100%;min-height:100vh;min-height:100dvh}.invite{min-height:100vh;min-height:100dvh;padding:105px clamp(24px,8vw,48px) calc(45px + env(safe-area-inset-bottom))}.invite h2{font-size:clamp(2rem,9vw,2.8rem);overflow-wrap:anywhere}.invite p{max-width:100%;overflow-wrap:break-word}.detail{width:100%;max-width:100%;padding:16px 8px}.detail .date{font-size:clamp(1rem,4vw,1.2rem)!important}.couple-portrait{max-width:100%;height:auto}.music{bottom:max(20px,env(safe-area-inset-bottom));right:20px}}
     @media(max-width:360px){.invite{padding-left:22px;padding-right:22px}.invite h2{font-size:1.9rem}.invite p{font-size:.95rem}}
+    /* Two invitation pages, with scrolling only when a very small screen needs it. */
+    .stage{padding:12px}.card{width:min(100%,720px);min-height:0}.invite{min-height:0;height:auto;padding:80px 28px 22px}.invite::before{top:20px}.diyas{top:48px}.invitation-screen{width:100%;display:flex;flex-direction:column;align-items:center;text-align:center}.invitation-screen[hidden]{display:none!important}.invite h2{font-size:clamp(1.8rem,4vh,2.8rem);line-height:1.05;margin:8px 0}.invite .amp{font-size:.7em;line-height:1;margin:0}.invite p{font-size:clamp(.9rem,2vh,1.1rem);line-height:1.4;margin:3px 0}.couple-portrait{width:auto;max-width:min(100%,360px);height:min(30vh,300px);object-fit:contain;margin:6px auto}.detail{margin:10px auto;padding:12px;width:100%;max-width:500px}.detail p{margin:3px 0}.screen-title{color:#9b1f2c;font-size:clamp(1.35rem,3vh,2rem);margin:6px 0}.family-copy{color:#795540;max-width:520px}.page-button{margin:12px 0 0;padding:10px 22px;border:1px solid #b78345;border-radius:40px;background:#8b2632;color:#fff9e9;font-size:1rem;cursor:pointer}.page-button:focus-visible{outline:3px solid #b78345;outline-offset:3px}.screen-details .florals{font-size:1.6rem;margin:3px 0}.invite .rsvp{margin:6px 0}.stage{align-items:center}@media(max-width:600px){.stage{padding:8px}.card{min-height:0;border:1px solid #bd8d4c}.invite{min-height:0;padding:78px 20px 20px}.couple-portrait{height:min(29vh,260px)}.invite h2{font-size:clamp(1.6rem,7vw,2.3rem)}.detail{padding:9px}.page-button{margin-top:9px}}@media(max-height:650px){.stage{align-items:flex-start}.couple-portrait{height:24vh}.invite{padding-top:72px}.invite::before{top:14px}.diyas{top:39px}}
+    .card.open .invite>.invitation-screen{opacity:1;animation:none;transform:none}
   </style>
 </head>
 <body>
@@ -127,6 +130,20 @@
   </main>
   <script>
     const card=document.querySelector('#card'), open=document.querySelector('#open'), music=document.querySelector('#music');
+    const invite=card.querySelector('.invite');
+    const first=document.createElement('section'), second=document.createElement('section');
+    first.className='invitation-screen screen-first'; second.className='invitation-screen screen-details'; second.hidden=true;
+    const heart=invite.querySelector('.monogram'), eyebrow=invite.querySelector('.eyebrow'), names=invite.querySelector('h2'), portrait=invite.querySelector('.couple-portrait'), detail=invite.querySelector('.detail'), rsvp=invite.querySelector('.rsvp'), florals=invite.querySelector('.florals');
+    const paragraphs=Array.from(invite.children).filter(el=>el.tagName==='P' && !el.classList.contains('eyebrow') && !el.classList.contains('rsvp'));
+    [heart,eyebrow,paragraphs[0],names,portrait].forEach(el=>first.appendChild(el));
+    const next=document.createElement('button'); next.type='button'; next.className='page-button'; next.textContent='विवरण हेर्नुहोस्'; first.appendChild(next);
+    const heading=document.createElement('h2'); heading.className='screen-title'; heading.textContent='वैवाहिक कार्यक्रम';
+    const family=document.createElement('p'); family.className='family-copy'; family.textContent='यशोदा खनाल — स्थाणेश्वर खनाल तथा लक्ष्मी खनालकी सुपुत्री। अमृत मरासिनी — मतिलाल मरासिनी तथा तिर्सना मरासिनीका सुपुत्र।';
+    const back=document.createElement('button'); back.type='button'; back.className='page-button'; back.textContent='पहिलो पृष्ठ';
+    second.append(heading,detail,paragraphs[1],family,rsvp,florals,back); invite.append(first,second);
+    next.addEventListener('click',()=>{first.hidden=true;second.hidden=false;heading.focus({preventScroll:true});window.scrollTo(0,0)});
+    back.addEventListener('click',()=>{second.hidden=true;first.hidden=false;next.focus({preventScroll:true});window.scrollTo(0,0)});
+    heading.tabIndex=-1;
     const song=document.querySelector('#song');
     function syncMusic(){const playing=!song.paused;music.classList.toggle('playing',playing);music.textContent=playing?'♫':'♪';music.setAttribute('aria-label',playing?'Pause music':'Play music');}
     open.addEventListener('click',()=>{card.classList.add('open');song.play().then(syncMusic).catch(syncMusic)});
